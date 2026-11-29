@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondo de ventana de marca: evita el destello blanco/negro antes de que cargue Compose. -->
+    <style name="Theme.TinNoMore" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/tin_window_background</item>
+    </style>
+
+    <!-- Pantalla de inicio (Android 12+ nativa; en versiones previas la emula core-splashscreen). -->
+    <style name="Theme.TinNoMore.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/tin_window_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/tin_splash_icon_background</item>
+        <item name="postSplashScreenTheme">@style/Theme.TinNoMore</item>
+    </style>
+</resources>

@@ -1,0 +1,153 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'com.google.devtools.ksp'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace 'com.tinnomore'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.tinnomore"
+        minSdk 28 // requerido por android.media.audiofx.DynamicsProcessing (notch global)
+        targetSdk 34
+        versionCode 29
+        versionName "0.5.15-feria"
+        def apiUrl = providers.gradleProperty('apiBaseUrl').getOrElse('https://api.tinnomore.xyz/')
+        if (!apiUrl.startsWith('https://') || !apiUrl.endsWith('/')) throw new GradleException('apiBaseUrl requires HTTPS and a trailing slash')
+        buildConfigField 'String', 'API_BASE_URL', '"' + apiUrl.replace('"', '\\"') + '"'
+        // 0.5.8: ID de cliente OAuth tipo "Aplicación web" de Google Cloud. Vacío = botón de Google oculto.
+        def googleClientId = providers.gradleProperty('googleWebClientId').getOrElse('')
+        buildConfigField 'String', 'GOOGLE_WEB_CLIENT_ID', '"' + googleClientId.replace('"', '') + '"'
+        buildConfigField 'String', 'CRISIS_BASE_URL', '"' + apiUrl.replace('"', '\\"') + '"' 
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary true
+        }
+    }
+
+    buildTypes {
+        apiQa {
+            initWith debug
+            applicationIdSuffix '.apiqa'
+            matchingFallbacks = ['debug']
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    testBuildType providers.gradleProperty('testBuildType').getOrElse('debug')
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+
+    sourceSets { androidTest.assets.srcDirs += files("$projectDir/schemas") }
+
+
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+dependencies {
+    // Core
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    // 0.5.8: pantalla de inicio de marca
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    // 0.5.8: "Continuar con Google" (Credential Manager)
+    implementation 'androidx.credentials:credentials:1.3.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+
+    // Compose BOM
+    implementation platform('androidx.compose:compose-bom:2024.02.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+
+    // Navigation
+    implementation 'androidx.navigation:navigation-compose:2.7.7'
+
+    // ViewModel
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.7.0'
+
+    // Room
+    implementation 'androidx.room:room-runtime:2.8.4'
+    implementation 'androidx.room:room-ktx:2.8.4'
+    ksp 'androidx.room:room-compiler:2.8.4'
+
+    // Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+
+    // DataStore - persistencia de sesión
+    implementation 'androidx.datastore:datastore-preferences:1.0.0'
+
+    // Red - Retrofit
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    // 0.5.10: DNS cifrado de respaldo para redes que filtran el dominio (eduroam)
+    implementation 'com.squareup.okhttp3:okhttp-dnsoverhttps:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    // Coil - carga de imágenes (preview del audiograma)
+    implementation 'io.coil-kt:coil-compose:2.6.0'
+    // Bundled Latin OCR; audiogram import remains on the device and works offline.
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+
+    // RulerKit - selector tipo regla (reemplaza Slider en NotchTherapy/Audiometry)
+    implementation 'com.github.theadityatiwari:RulerKit:v1.0.1'
+
+    // HU-02: durable opportunistic sync
+    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+    // Optional on-device import from compatible health devices. Read access only.
+    implementation 'androidx.health.connect:connect-client:1.1.0'
+    implementation 'androidx.glance:glance-appwidget:1.1.1'
+    testImplementation 'org.json:json:20240303'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    androidTestImplementation 'androidx.work:work-testing:2.9.1'
+    // Health Connect brings this at runtime; WorkManager tests need its public Future type at compile time.
+    androidTestImplementation 'com.google.guava:guava:31.1-android'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+    androidTestImplementation platform('androidx.compose:compose-bom:2024.02.00')
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+    apiQaImplementation 'androidx.compose.ui:ui-tooling'
+    apiQaImplementation 'androidx.compose.ui:ui-test-manifest'
+}
+
+// Export the new isolated HU-02 schema for migration review.
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }

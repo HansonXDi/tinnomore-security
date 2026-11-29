@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+build/
+app/build/
+local.properties
+.kotlin/
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite3*
+backend/data/
+graphify-out/

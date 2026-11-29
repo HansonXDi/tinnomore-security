@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HU-13: el modo oscuro usa fondo negro. -->
+    <color name="tin_window_background">#000000</color>
+    <color name="tin_splash_icon_background">#FFFFFF</color>
+</resources>

@@ -1,0 +1,4 @@
+# Agregar al requirements.txt de la API principal
+google-auth>=2.29,<3
+requests>=2.31,<3
+CacheControl>=0.14,<1

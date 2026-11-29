@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="56dp"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="56dp"
+    android:maxResizeWidth="600dp"
+    android:maxResizeHeight="480dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:previewLayout="@layout/therapy_widget"
+    android:resizeMode="horizontal|vertical"
+    android:description="@string/therapy_widget_description"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

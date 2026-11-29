@@ -1,0 +1,208 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "f0e70095530c1f3fd6341791deaa9f2c",
+    "entities": [
+      {
+        "tableName": "crisis_outbox",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`eventId` TEXT NOT NULL, `patientId` INTEGER NOT NULL, `capturedAtMs` INTEGER NOT NULL, `payloadJson` TEXT NOT NULL, `anomalyScore` REAL, `supervisedScore` REAL, `synced` INTEGER NOT NULL, `alertPending` INTEGER NOT NULL, `feedbackId` TEXT, `feedbackLabel` INTEGER, `feedbackSynced` INTEGER NOT NULL, `feedbackPending` INTEGER NOT NULL, `error` TEXT, PRIMARY KEY(`eventId`))",
+        "fields": [
+          {
+            "fieldPath": "eventId",
+            "columnName": "eventId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patientId",
+            "columnName": "patientId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedAtMs",
+            "columnName": "capturedAtMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payloadJson",
+            "columnName": "payloadJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anomalyScore",
+            "columnName": "anomalyScore",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "supervisedScore",
+            "columnName": "supervisedScore",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "synced",
+            "columnName": "synced",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alertPending",
+            "columnName": "alertPending",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "feedbackId",
+            "columnName": "feedbackId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "feedbackLabel",
+            "columnName": "feedbackLabel",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "feedbackSynced",
+            "columnName": "feedbackSynced",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "feedbackPending",
+            "columnName": "feedbackPending",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "error",
+            "columnName": "error",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "eventId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_crisis_outbox_patientId_synced_error_capturedAtMs",
+            "unique": false,
+            "columnNames": [
+              "patientId",
+              "synced",
+              "error",
+              "capturedAtMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_crisis_outbox_patientId_synced_error_capturedAtMs` ON `${TABLE_NAME}` (`patientId`, `synced`, `error`, `capturedAtMs`)"
+          },
+          {
+            "name": "index_crisis_outbox_patientId_feedbackPending_error_capturedAtMs",
+            "unique": false,
+            "columnNames": [
+              "patientId",
+              "feedbackPending",
+              "error",
+              "capturedAtMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_crisis_outbox_patientId_feedbackPending_error_capturedAtMs` ON `${TABLE_NAME}` (`patientId`, `feedbackPending`, `error`, `capturedAtMs`)"
+          },
+          {
+            "name": "index_crisis_outbox_patientId_feedbackId",
+            "unique": true,
+            "columnNames": [
+              "patientId",
+              "feedbackId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_crisis_outbox_patientId_feedbackId` ON `${TABLE_NAME}` (`patientId`, `feedbackId`)"
+          },
+          {
+            "name": "index_crisis_outbox_patientId_alertPending_capturedAtMs",
+            "unique": false,
+            "columnNames": [
+              "patientId",
+              "alertPending",
+              "capturedAtMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_crisis_outbox_patientId_alertPending_capturedAtMs` ON `${TABLE_NAME}` (`patientId`, `alertPending`, `capturedAtMs`)"
+          },
+          {
+            "name": "index_crisis_outbox_patientId_capturedAtMs",
+            "unique": false,
+            "columnNames": [
+              "patientId",
+              "capturedAtMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_crisis_outbox_patientId_capturedAtMs` ON `${TABLE_NAME}` (`patientId`, `capturedAtMs`)"
+          }
+        ]
+      },
+      {
+        "tableName": "crisis_patient_state",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`patientId` INTEGER NOT NULL, `baselineJson` TEXT NOT NULL, `lastObservationAt` INTEGER NOT NULL, `lastAlertAt` INTEGER NOT NULL, `modelJson` TEXT, `modelVersion` INTEGER NOT NULL, `status` TEXT NOT NULL, PRIMARY KEY(`patientId`))",
+        "fields": [
+          {
+            "fieldPath": "patientId",
+            "columnName": "patientId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baselineJson",
+            "columnName": "baselineJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastObservationAt",
+            "columnName": "lastObservationAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastAlertAt",
+            "columnName": "lastAlertAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelJson",
+            "columnName": "modelJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "patientId"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f0e70095530c1f3fd6341791deaa9f2c')"
+    ]
+  }
+}

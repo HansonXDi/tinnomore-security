@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4x1 launcher preview. The running widget is composed by TherapyGlanceWidget. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:paddingHorizontal="16dp" android:paddingVertical="4dp"
+    android:background="@drawable/therapy_widget_background">
+    <ImageView android:layout_width="40dp" android:layout_height="40dp"
+        android:src="@drawable/widget_sound_wave" android:tint="@color/widget_preview_primary"
+        android:contentDescription="@null" android:layout_marginEnd="12dp" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:gravity="center_vertical" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="4 000 Hz" android:textColor="@color/widget_preview_primary"
+            android:textSize="20sp" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Iniciar terapia" android:textColor="@color/widget_preview_on_surface"
+            android:textSize="14sp" android:maxLines="1" />
+    </LinearLayout>
+    <ImageView android:layout_width="48dp" android:layout_height="48dp"
+        android:src="@drawable/widget_play" android:tint="@color/widget_preview_primary"
+        android:contentDescription="Iniciar terapia" android:padding="10dp" />
+</LinearLayout>

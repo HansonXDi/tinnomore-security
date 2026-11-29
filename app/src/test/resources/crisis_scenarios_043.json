@@ -1,0 +1,298 @@
+{
+  "baseline": {
+    "rows": [
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ],
+      [
+        -60.0,
+        75.0,
+        null,
+        null
+      ]
+    ],
+    "next": 20,
+    "count": [
+      20,
+      20,
+      0,
+      0
+    ],
+    "sums": [
+      -1200.0,
+      1500.0,
+      0.0,
+      0.0
+    ],
+    "squares": [
+      72000.0,
+      112500.0,
+      0.0,
+      0.0
+    ]
+  },
+  "model": {
+    "schema_version": 1,
+    "feature_names": [
+      "hour_sin",
+      "hour_cos",
+      "noise_dbfs",
+      "heart_rate_bpm",
+      "hrv_rmssd_ms",
+      "steps_5min",
+      "noise_dbfs_missing",
+      "heart_rate_bpm_missing",
+      "hrv_rmssd_ms_missing",
+      "steps_5min_missing"
+    ],
+    "coef": [
+      0.07957077841270598,
+      -0.045940210336203866,
+      0.06125361378160515,
+      0.18269329438723564,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0918804206724077,
+      0.0918804206724077
+    ],
+    "intercept": 0.09188494685149841,
+    "t": 26.0,
+    "version": 25,
+    "label_counts": [
+      5,
+      20
+    ],
+    "ready": true
+  },
+  "vectors": [
+    {
+      "name": "sin_sensores",
+      "metrics": {},
+      "minute": 480,
+      "features": [
+        0.8660254037844387,
+        -0.4999999999999998,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "score": null,
+      "eligible": 0,
+      "alert": false,
+      "prediction": 0.5908610883133254
+    },
+    {
+      "name": "habitual",
+      "metrics": {
+        "noise_dbfs": -60.0,
+        "heart_rate_bpm": 75.0
+      },
+      "minute": 480,
+      "features": [
+        0.8660254037844387,
+        -0.4999999999999998,
+        -0.5,
+        -0.125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "score": 0.0,
+      "eligible": 2,
+      "alert": false,
+      "prediction": 0.5778766188957535
+    },
+    {
+      "name": "cambio_pulso_con_sensor",
+      "metrics": {
+        "noise_dbfs": -60.0,
+        "heart_rate_bpm": 125.0
+      },
+      "minute": 480,
+      "features": [
+        0.8660254037844387,
+        -0.4999999999999998,
+        -0.5,
+        1.125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "score": 7.0710678118654755,
+      "eligible": 2,
+      "alert": true,
+      "prediction": 0.6323773671751377
+    },
+    {
+      "name": "mismo_ambiente_sin_sensor_pulso",
+      "metrics": {
+        "noise_dbfs": -60.0
+      },
+      "minute": 480,
+      "features": [
+        0.8660254037844387,
+        -0.4999999999999998,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "score": 0.0,
+      "eligible": 1,
+      "alert": false,
+      "prediction": 0.5834371545491074
+    },
+    {
+      "name": "ruido_fuerte_sin_cambio_de_pulso",
+      "metrics": {
+        "noise_dbfs": -20.0,
+        "heart_rate_bpm": 75.0
+      },
+      "minute": 480,
+      "features": [
+        0.8660254037844387,
+        -0.4999999999999998,
+        0.8333333333333334,
+        -0.125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "score": 7.0710678118654755,
+      "eligible": 2,
+      "alert": true,
+      "prediction": 0.5976623317958225
+    }
+  ]
+}
